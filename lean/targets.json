@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-042107-822E-vidinli-octonion-push-forward",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $V_7=(\\mathbb{R}^7,\\veebar_7)$ be the exceptional Vidinli algebra and let $\\mathbb{O}$ be the real octonion algebra. Do there exist real-linear maps $\\nu:V_7\\to\\mathbb{O}$ and $\\pi:\\mathbb{O}\\to V_7$ such that the following holds for every $a,b\\in V_7$?\n\n$$\na\\mathbin{\\veebar_7}b=\\pi\\bigl(\\nu(a)\\nu(b)\\bigr)\n$$",
+          "title": "Octonion Push-Forward for the Exceptional Vidinli Algebra",
+          "value": "The question asks whether the linear construction of the three-dimensional Vidinli product from quaternion multiplication extends to the exceptional seven-dimensional product using real octonions."
+        },
+        "zh": {
+          "statement": "设 $V_7=(\\mathbb{R}^7,\\veebar_7)$ 为七维例外 Vidinli 代数，$\\mathbb{O}$ 为实八元数代数。是否存在实线性映射 $\\nu:V_7\\to\\mathbb{O}$ 和 $\\pi:\\mathbb{O}\\to V_7$，使下列恒等式对所有 $a,b\\in V_7$ 成立？\n\n$$\na\\mathbin{\\veebar_7}b=\\pi\\bigl(\\nu(a)\\nu(b)\\bigr)\n\\qquad (a,b\\in V_7)\n$$",
+          "title": "例外 Vidinli 代数的八元数推前",
+          "value": "本题考察从四元数乘法线性推前得到三维 Vidinli 乘法的构造，能否用实八元数推广到七维例外 Vidinli 乘法。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Olcay Coşkun",
+          "Alp Eden"
+        ],
+        "locator": "Remark 5.9, octonion clause, printed and PDF p. 23.",
+        "path": "README.md",
+        "prior_credit": "Coşkun and Eden posed the question. Their §3.1 (4) recalls the three-dimensional quaternion construction from Proposition 9 of Coşkun, Eden and Karabudak. TrureTuring later formalized a negative answer to the octonion clause as D5.S3.HomologicalAlgebra.CoskunEdenVidinliOctonion.result at revision 60e05b8f00446405fcf3d4251896a4c004852ef7.",
+        "revision": "91f015c38f297253647de5133a756f2b97a56936",
+        "sha256": "e3be8b8b72de9aa3b12c2f76b1043732f737fb980ae7aa73b2d1fa2175b3ae37"
+      },
+      "state": "preparing",
+      "target_digest": "f50df7f96b82fbc33513682a4fe083cd6867120e62b17f7b2de46a8ee1311bac"
+    }
+  }
 }
