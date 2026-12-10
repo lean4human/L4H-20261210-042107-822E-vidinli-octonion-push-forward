@@ -24,6 +24,30 @@
           "value": "本题考察从四元数乘法线性推前得到三维 Vidinli 乘法的构造，能否用实八元数推广到七维例外 Vidinli 乘法。"
         }
       },
+      "review": {
+        "boundary_cases": "The equality is required for zero, scalar, basis and arbitrary combined coordinates. The product branch at index zero and every positive index exactly cover the seven coordinates.",
+        "correspondence": {
+          "conclusion": "The affirmative assertion is existence of ν and π such that for every pair the Vidinli product equals π of the octonion product of their images.",
+          "correspondence": "The target uses zero-based coordinates and spells out both products. The existential binders, universal input pair, map directions and ordered equality reproduce the source question.",
+          "definitions": "Definition 5.1 on p. 19 and its coordinate expression on p. 20 specify the product on V₇. Section 8.3 on p. 40 gives the Cayley–Dickson convention for the octonion model.",
+          "hypotheses": "Real-linearity of both maps is the condition inherited from the explicit source convention in §3.1 (4). All real coordinate vectors are allowed as inputs.",
+          "reviewer": "site-review-SuSVcqyrEaOlTbeEe16ktgt_BmYoUq5lKyDWND-_FAQ",
+          "scope": "This audit covers the whole octonion clause of Remark 5.9. The higher Cayley–Dickson clause and the broader arbitrary symplectic form questions are separate.",
+          "source_statement": "Remark 5.9, p. 23, asks whether the exceptional V₇ has a push-forward description in terms of the octonions, analogous to the quaternion construction of §3.1 (4), p. 6."
+        },
+        "dependencies": "The target imports Mathlib and defines both products explicitly. Pinned elaboration and CI establish the formal target and the fixed citation fit.",
+        "domains": "The target ranges over the full real spaces Fin 7 → ℝ and Fin 8 → ℝ, and the two full spaces of real-linear maps between them.",
+        "evidence": {
+          "audit_sha256": "bf39e9ec12174a90af885cf0095febfe74f7a4854dc92970447c184774e0d42f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b3dc75f10de4e5e0ccda9aa065ec5fc8a9cde1c14dacff0d558e69fcad019a6a"
+        },
+        "nonvacuity": "The finite real coordinate carriers and linear-map types are inhabited with explicit standard basis vectors and zero maps. Existence of maps satisfying the entire identity is the mathematical question.",
+        "preparer": "site-publication-91f015c38f297253647de5133a756f2b97a56936",
+        "reviewer": "site-review-SuSVcqyrEaOlTbeEe16ktgt_BmYoUq5lKyDWND-_FAQ",
+        "source_sha256": "e3be8b8b72de9aa3b12c2f76b1043732f737fb980ae7aa73b2d1fa2175b3ae37",
+        "target_digest": "f50df7f96b82fbc33513682a4fe083cd6867120e62b17f7b2de46a8ee1311bac"
+      },
       "source": {
         "authors": [
           "Olcay Coşkun",
@@ -35,7 +59,7 @@
         "revision": "91f015c38f297253647de5133a756f2b97a56936",
         "sha256": "e3be8b8b72de9aa3b12c2f76b1043732f737fb980ae7aa73b2d1fa2175b3ae37"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f50df7f96b82fbc33513682a4fe083cd6867120e62b17f7b2de46a8ee1311bac"
     }
   }

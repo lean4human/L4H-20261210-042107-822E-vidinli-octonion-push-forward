@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "All real coordinates, including the zero vector, every basis vector and all imaginary directions, belong to the universal quantifier over Fin 7 → ℝ.",
+      "clause": "linear-push-forward",
+      "conclusion": "For every a and b, the value of vidinliProduct a b equals π applied to the ordered octonion product of ν a and ν b. The target records the affirmative existence assertion.",
+      "definitions": "The carriers are the seven-dimensional real Vidinli coordinate space and the eight-dimensional real octonion coordinate space, with the named products defined above the proposition.",
+      "dependencies": "The target imports Mathlib for real vector spaces, finite coordinates, linear maps, and real arithmetic. It defines both multiplication operations explicitly in the frozen file.",
+      "hypotheses": "Both maps have precisely the real-linear types of the analogous quaternion construction. The statement imposes no independent multiplicativity, normalization, or retraction conditions.",
+      "nonvacuity": "Both coordinate spaces are genuine finite-dimensional real vector spaces with standard basis vectors and nonzero elements. The existential map types contain zero maps and all other real-linear maps.",
+      "quantifiers": "Remark 5.9 asks whether the construction in §3.1 (4) exists for V₇. The target has two existential real-linear maps followed by a universal quantifier over both input vectors.",
+      "scope_and_credit": "Coşkun and Eden pose the octonion clause on page 23 of the November 2025 v1 paper. The earlier quaternion formula is attributed to Coşkun, Eden and Karabudak, Proposition 9. TrureTuring supplies the later refutation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Finset.Ioi (0 : Fin 7) comprises indices 1 through 6, so every term of the paper sum from 2 through 7 is included. The separate index zero branch handles the distinguished unit direction.",
+      "clause": "vidinli-coordinates",
+      "conclusion": "The branch for coordinate zero matches c₁ in the paper. For every other index i the returned value is a 0 * b i + b 0 * a i, matching the paper formula for c₂ through c₇.",
+      "definitions": "With paper indices 1–7 shifted to Lean indices 0–6, the coordinate zero branch includes the scalar product term, the negative six-term dot product and precisely the three symplectic terms with their stated orientations.",
+      "dependencies": "The explicit formula uses only real arithmetic, finite sums and Fin index comparison from Mathlib. No property of the ambient octonion multiplication is needed to define this product.",
+      "hypotheses": "The ordered orthonormal basis and standard symplectic form in Definition 5.1 are fixed by the coordinate formula. No further restrictions on the real input coordinates are introduced.",
+      "nonvacuity": "The coordinate spaces contain the standard unit vector and each of the six independent remaining coordinate vectors. The product formula is total on pairs of arbitrary real vectors.",
+      "quantifiers": "Definition 5.1 and the page 20 coordinate formula specify the product for arbitrary a and b in the full seven-dimensional real space. The Lean definition accepts every such pair.",
+      "scope_and_credit": "The formula is the one in Coşkun and Eden’s Definition 5.1 and its immediately following coordinate expansion on pages 19–20. The definition uses the canonical exceptional algebra with the distinguished direction e₁.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The explicit formula includes the real scalar coordinate and all seven imaginary coordinates, with the negative diagonal terms and ordered cross terms. It applies also to zero inputs and scalar-only inputs.",
+      "clause": "octonion-multiplication",
+      "conclusion": "The explicit product returns all eight signed bilinear coordinates and appears inside π in the same order as the source formula. The target identifies the octonion clause with the existence of the displayed push-forward.",
+      "definitions": "The multiplication table expands the Cayley–Dickson formula in §8.3, (a,b)(c,d)=(ac−conj(d)b, da+b conj(c)), in the ordered quaternion-pair basis 1,i,j,k and its four doubled directions. Coordinate zero is the real part.",
+      "dependencies": "The frozen target defines the signed multiplication directly from real arithmetic and finite coordinates. The later reference proof imports the octonion owner and its norm theorem, whose definitional alignment is checked in proof CI.",
+      "hypotheses": "The ambient is the ordinary real eight-dimensional octonion algebra as named in Remark 5.9. The maps are real-linear, with no assumed algebra-homomorphism conditions.",
+      "nonvacuity": "The eight-dimensional real carrier includes the scalar unit and seven independent imaginary basis vectors. Its multiplication is total for every pair of real eight-coordinate vectors.",
+      "quantifiers": "The ambient multiplication takes two arbitrary eight-coordinate real vectors. These are instantiated by ν a and ν b for every pair in the seven-dimensional real space.",
+      "scope_and_credit": "Page 40 §8.3 gives the doubling convention. Remark 5.9 on page 23 singles out the octonions and separately raises higher Cayley–Dickson algebras, which require independent treatment.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b3dc75f10de4e5e0ccda9aa065ec5fc8a9cde1c14dacff0d558e69fcad019a6a",
+  "repository": "lean4human/L4H-20261210-042107-822E-vidinli-octonion-push-forward",
+  "reviewer_operation": "site-review-SuSVcqyrEaOlTbeEe16ktgt_BmYoUq5lKyDWND-_FAQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript includes the entire affirmative octonion clause of Remark 5.9, the directions and real-linearity of both maps from the quaternion analogy in §3.1 (4), the complete V₇ coordinate formula from Definition 5.1 and p. 20, and ordinary real octonion multiplication as expanded using §8.3. Each is anchored to the frozen Lean definitions and quantified equality. The separate higher Cayley–Dickson clause has its own source coordinate and falls outside this octonion target. Both languages preserve the complete quantifiers and formulas.",
+  "source_digest": "e3be8b8b72de9aa3b12c2f76b1043732f737fb980ae7aa73b2d1fa2175b3ae37",
+  "target_id": "proposition"
+}
