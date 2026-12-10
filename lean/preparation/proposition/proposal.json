@@ -1,0 +1,88 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $V_7=(\\mathbb{R}^7,\\veebar_7)$ be the exceptional Vidinli algebra and let $\\mathbb{O}$ be the real octonion algebra. Do there exist real-linear maps $\\nu:V_7\\to\\mathbb{O}$ and $\\pi:\\mathbb{O}\\to V_7$ such that the following holds for every $a,b\\in V_7$?\n\n$$\na\\mathbin{\\veebar_7}b=\\pi\\bigl(\\nu(a)\\nu(b)\\bigr)\n$$",
+      "id": "linear-push-forward",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∃ (ν : (Fin 7 → ℝ) →ₗ[ℝ] (Fin 8 → ℝ)) (π : (Fin 8 → ℝ) →ₗ[ℝ] (Fin 7 → ℝ)),\n    ∀ a b, vidinliProduct a b = π (realOctonionProduct (ν a) (ν b))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In the ordered basis of Definition 5.1, write $a=(a_1,\\ldots,a_7)$, $b=(b_1,\\ldots,b_7)$ and $a\\mathbin{\\veebar_7}b=(c_1,\\ldots,c_7)$. The coordinates of the product are given by\n\n$$\n\\begin{aligned}\nc_1 &= a_1b_1-\\sum_{i=2}^7a_i b_i\n      +(a_2b_3-a_3b_2)+(a_4b_5-a_5b_4)+(a_6b_7-a_7b_6),\\\\\nc_i &= a_1b_i+b_1a_i \\qquad (2\\le i\\le 7).\n\\end{aligned}\n$$",
+      "id": "vidinli-coordinates",
+      "lean_fragment": "def vidinliProduct (a b : Fin 7 → ℝ) : Fin 7 → ℝ := fun i =>\n  if i = 0 then\n    a 0 * b 0 - ∑ j ∈ Finset.Ioi (0 : Fin 7), a j * b j +\n      (a 1 * b 2 - a 2 * b 1) + (a 3 * b 4 - a 4 * b 3) + (a 5 * b 6 - a 6 * b 5)\n  else a 0 * b i + b 0 * a i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The product $\\nu(a)\\nu(b)$ is the usual multiplication of real octonions. The maps $\\nu$ and $\\pi$ range over all real-linear maps of the indicated types.",
+      "id": "octonion-multiplication",
+      "lean_fragment": "def realOctonionProduct (x y : Fin 8 → ℝ) : Fin 8 → ℝ := fun i => (![\n    x 0 * y 0 - x 1 * y 1 - x 2 * y 2 - x 3 * y 3 -\n      x 4 * y 4 - x 5 * y 5 - x 6 * y 6 - x 7 * y 7,\n    x 0 * y 1 + x 1 * y 0 + x 2 * y 3 - x 3 * y 2 +\n      x 4 * y 5 - x 5 * y 4 - x 6 * y 7 + x 7 * y 6,\n    x 0 * y 2 - x 1 * y 3 + x 2 * y 0 + x 3 * y 1 +\n      x 4 * y 6 + x 5 * y 7 - x 6 * y 4 - x 7 * y 5,\n    x 0 * y 3 + x 1 * y 2 - x 2 * y 1 + x 3 * y 0 +\n      x 4 * y 7 - x 5 * y 6 + x 6 * y 5 - x 7 * y 4,\n    x 0 * y 4 - x 1 * y 5 - x 2 * y 6 - x 3 * y 7 +\n      x 4 * y 0 + x 5 * y 1 + x 6 * y 2 + x 7 * y 3,\n    x 0 * y 5 + x 1 * y 4 - x 2 * y 7 + x 3 * y 6 -\n      x 4 * y 1 + x 5 * y 0 - x 6 * y 3 + x 7 * y 2,\n    x 0 * y 6 + x 1 * y 7 + x 2 * y 4 - x 3 * y 5 -\n      x 4 * y 2 + x 5 * y 3 + x 6 * y 0 - x 7 * y 1,\n    x 0 * y 7 - x 1 * y 6 + x 2 * y 5 + x 3 * y 4 -\n      x 4 * y 3 - x 5 * y 2 + x 6 * y 1 + x 7 * y 0]) i",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-91f015c38f297253647de5133a756f2b97a56936",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition expresses the existence of arbitrary real-linear maps satisfying the product identity for every pair of seven-dimensional real vectors. A later TrureTuring declaration gives a refutation of this assertion.",
+      "credit": "Olcay Coşkun and Alp Eden pose the question in Remark 5.9 of arXiv:2511.09395v1, 12 November 2025. The quaternion precursor is credited to Coşkun, Eden and Karabudak, Proposition 9. The later formal refutation is TrureTuring’s fixed declaration CoskunEdenVidinliOctonion.result.",
+      "motivation": "The three-dimensional Vidinli multiplication has a linear push-forward description via quaternions. Remark 5.9 asks whether this description extends to the exceptional seven-dimensional Vidinli algebra using real octonions.",
+      "statement": "Let $V_7=(\\mathbb{R}^7,\\veebar_7)$ be the exceptional Vidinli algebra and let $\\mathbb{O}$ be the real octonion algebra. Do there exist real-linear maps $\\nu:V_7\\to\\mathbb{O}$ and $\\pi:\\mathbb{O}\\to V_7$ such that the following holds for every $a,b\\in V_7$?\n\n$$\na\\mathbin{\\veebar_7}b=\\pi\\bigl(\\nu(a)\\nu(b)\\bigr)\n$$",
+      "title": "Octonion Push-Forward for the Exceptional Vidinli Algebra"
+    },
+    "zh": {
+      "contribution": "冻结命题刻画两个任意实线性映射的存在性，并要求乘法恒等式对七维实空间的所有向量对成立。后续 TrureTuring 固定声明给出了该存在命题的否证。",
+      "credit": "原问题由 Olcay Coşkun 和 Alp Eden 在 2025 年 11 月 12 日的 arXiv:2511.09395v1 注记 5.9 提出。四元数先例归于 Coşkun、Eden 和 Karabudak 的命题 9。后续形式化否证归于 TrureTuring 的固定声明 CoskunEdenVidinliOctonion.result。",
+      "motivation": "三维 Vidinli 乘法可以通过两个实线性映射由四元数乘法推前得到。论文注记 5.9 询问这种构造能否借助实八元数推广至七维例外 Vidinli 代数。",
+      "statement": "设 $V_7=(\\mathbb{R}^7,\\veebar_7)$ 为七维例外 Vidinli 代数，$\\mathbb{O}$ 为实八元数代数。是否存在实线性映射 $\\nu:V_7\\to\\mathbb{O}$ 和 $\\pi:\\mathbb{O}\\to V_7$，使下列恒等式对所有 $a,b\\in V_7$ 成立？\n\n$$\na\\mathbin{\\veebar_7}b=\\pi\\bigl(\\nu(a)\\nu(b)\\bigr)\n\\qquad (a,b\\in V_7)\n$$",
+      "title": "例外 Vidinli 代数的八元数推前"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-042107-822E-vidinli-octonion-push-forward",
+  "review_scope": {
+    "boundary_cases": "The equality is required for zero, scalar, basis and arbitrary combined coordinates. The product branch at index zero and every positive index exactly cover the seven coordinates.",
+    "correspondence": {
+      "conclusion": "The affirmative assertion is existence of ν and π such that for every pair the Vidinli product equals π of the octonion product of their images.",
+      "correspondence": "The target uses zero-based coordinates and spells out both products. The existential binders, universal input pair, map directions and ordered equality reproduce the source question.",
+      "definitions": "Definition 5.1 on p. 19 and its coordinate expression on p. 20 specify the product on V₇. Section 8.3 on p. 40 gives the Cayley–Dickson convention for the octonion model.",
+      "hypotheses": "Real-linearity of both maps is the condition inherited from the explicit source convention in §3.1 (4). All real coordinate vectors are allowed as inputs.",
+      "reviewer": "site-review-SuSVcqyrEaOlTbeEe16ktgt_BmYoUq5lKyDWND-_FAQ",
+      "scope": "This audit covers the whole octonion clause of Remark 5.9. The higher Cayley–Dickson clause and the broader arbitrary symplectic form questions are separate.",
+      "source_statement": "Remark 5.9, p. 23, asks whether the exceptional V₇ has a push-forward description in terms of the octonions, analogous to the quaternion construction of §3.1 (4), p. 6."
+    },
+    "dependencies": "The target imports Mathlib and defines both products explicitly. Pinned elaboration and CI establish the formal target and the fixed citation fit.",
+    "domains": "The target ranges over the full real spaces Fin 7 → ℝ and Fin 8 → ℝ, and the two full spaces of real-linear maps between them.",
+    "nonvacuity": "The finite real coordinate carriers and linear-map types are inhabited with explicit standard basis vectors and zero maps. Existence of maps satisfying the entire identity is the mathematical question.",
+    "preparer": "site-publication-91f015c38f297253647de5133a756f2b97a56936",
+    "reviewer": "site-review-SuSVcqyrEaOlTbeEe16ktgt_BmYoUq5lKyDWND-_FAQ",
+    "source_sha256": "e3be8b8b72de9aa3b12c2f76b1043732f737fb980ae7aa73b2d1fa2175b3ae37",
+    "target_digest": "f50df7f96b82fbc33513682a4fe083cd6867120e62b17f7b2de46a8ee1311bac"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Olcay Coşkun",
+      "Alp Eden"
+    ],
+    "locator": "Remark 5.9, octonion clause, printed and PDF p. 23.",
+    "path": "README.md",
+    "prior_credit": "Coşkun and Eden posed the question. Their §3.1 (4) recalls the three-dimensional quaternion construction from Proposition 9 of Coşkun, Eden and Karabudak. TrureTuring later formalized a negative answer to the octonion clause as D5.S3.HomologicalAlgebra.CoskunEdenVidinliOctonion.result at revision 60e05b8f00446405fcf3d4251896a4c004852ef7.",
+    "revision": "91f015c38f297253647de5133a756f2b97a56936",
+    "sha256": "e3be8b8b72de9aa3b12c2f76b1043732f737fb980ae7aa73b2d1fa2175b3ae37"
+  },
+  "source_digest": "e3be8b8b72de9aa3b12c2f76b1043732f737fb980ae7aa73b2d1fa2175b3ae37",
+  "sources": {
+    "README.md": {
+      "sha256": "e3be8b8b72de9aa3b12c2f76b1043732f737fb980ae7aa73b2d1fa2175b3ae37"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\n/-- The exceptional Vidinli product, using zero-based coordinates for Definition 5.1. -/\ndef vidinliProduct (a b : Fin 7 → ℝ) : Fin 7 → ℝ := fun i =>\n  if i = 0 then\n    a 0 * b 0 - ∑ j ∈ Finset.Ioi (0 : Fin 7), a j * b j +\n      (a 1 * b 2 - a 2 * b 1) + (a 3 * b 4 - a 4 * b 3) + (a 5 * b 6 - a 6 * b 5)\n  else a 0 * b i + b 0 * a i\n\n/-- The real octonion product in signed Cayley–Dickson coordinates.\nCoordinate zero is the real part. -/\ndef realOctonionProduct (x y : Fin 8 → ℝ) : Fin 8 → ℝ := fun i => (![\n    x 0 * y 0 - x 1 * y 1 - x 2 * y 2 - x 3 * y 3 -\n      x 4 * y 4 - x 5 * y 5 - x 6 * y 6 - x 7 * y 7,\n    x 0 * y 1 + x 1 * y 0 + x 2 * y 3 - x 3 * y 2 +\n      x 4 * y 5 - x 5 * y 4 - x 6 * y 7 + x 7 * y 6,\n    x 0 * y 2 - x 1 * y 3 + x 2 * y 0 + x 3 * y 1 +\n      x 4 * y 6 + x 5 * y 7 - x 6 * y 4 - x 7 * y 5,\n    x 0 * y 3 + x 1 * y 2 - x 2 * y 1 + x 3 * y 0 +\n      x 4 * y 7 - x 5 * y 6 + x 6 * y 5 - x 7 * y 4,\n    x 0 * y 4 - x 1 * y 5 - x 2 * y 6 - x 3 * y 7 +\n      x 4 * y 0 + x 5 * y 1 + x 6 * y 2 + x 7 * y 3,\n    x 0 * y 5 + x 1 * y 4 - x 2 * y 7 + x 3 * y 6 -\n      x 4 * y 1 + x 5 * y 0 - x 6 * y 3 + x 7 * y 2,\n    x 0 * y 6 + x 1 * y 7 + x 2 * y 4 - x 3 * y 5 -\n      x 4 * y 2 + x 5 * y 3 + x 6 * y 0 - x 7 * y 1,\n    x 0 * y 7 - x 1 * y 6 + x 2 * y 5 + x 3 * y 4 -\n      x 4 * y 3 - x 5 * y 2 + x 6 * y 1 + x 7 * y 0]) i\n\n/-- The affirmative assertion in the octonion clause of Remark 5.9. -/\ndef wishpool_target_prop : Prop :=\n  ∃ (ν : (Fin 7 → ℝ) →ₗ[ℝ] (Fin 8 → ℝ)) (π : (Fin 8 → ℝ) →ₗ[ℝ] (Fin 7 → ℝ)),\n    ∀ a b, vidinliProduct a b = π (realOctonionProduct (ν a) (ν b))\n",
+    "state": "preparing",
+    "target_digest": "f50df7f96b82fbc33513682a4fe083cd6867120e62b17f7b2de46a8ee1311bac"
+  },
+  "target_id": "proposition"
+}
